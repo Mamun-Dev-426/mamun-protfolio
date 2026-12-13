@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mamun Hasan — Junior Flutter Developer portfolio." />
+  <title>Mamun Hasan | Flutter Developer</title>
+  <style>
+    :root {
+      --navy: #14243a;
+      --blue: #245b91;
+      --orange: #f47721;
+      --ink: #263548;
+      --muted: #687789;
+      --surface: #ffffff;
+      --soft: #f4f7fb;
+      --line: #e5ebf2;
+      --shadow: 0 14px 40px rgba(20, 36, 58, .08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--surface); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { color: var(--navy); font-size: 1.25rem; font-weight: 800; letter-spacing: -.5px; }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; color: #526174; font-size: .94rem; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 9px; padding: 8px 11px; color: var(--navy); font-size: 1.15rem; cursor: pointer; }
+    .hero { background: linear-gradient(135deg, #f7f9fc 0%, #fff 72%); padding: 105px 0 96px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 65px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); background: #eaf2fa; border-radius: 30px; padding: 7px 13px; font-size: .82rem; font-weight: 700; margin-bottom: 22px; }
+    .eyebrow:before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #25a36f; }
+    h1 { color: var(--navy); font-size: clamp(2.7rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -2.5px; margin-bottom: 17px; }
+    h1 span { color: var(--orange); }
+    .hero h2 { color: var(--blue); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 650; margin-bottom: 17px; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.04rem; margin-bottom: 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 21px; border-radius: 8px; font-weight: 700; font-size: .94rem; transition: .2s ease; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--navy); color: white; }
+    .btn-primary:hover { background: var(--blue); transform: translateY(-2px); }
+    .btn-outline { border-color: #cbd5e1; color: var(--navy); background: white; }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .profile-wrap { display: flex; justify-content: center; }
+    .profile-circle { width: 245px; height: 245px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 4.4rem; font-weight: 800; letter-spacing: -5px; background: linear-gradient(145deg, var(--navy), #315f8d); border: 10px solid white; outline: 1px solid var(--line); box-shadow: var(--shadow); position: relative; }
+    .profile-circle:after { content: ''; position: absolute; width: 27px; height: 27px; border-radius: 50%; background: var(--orange); border: 5px solid white; right: 13px; bottom: 22px; }
+    section { padding: 86px 0; }
+    .section-head { text-align: center; margin-bottom: 43px; }
+    .section-kicker { color: var(--orange); font-size: .78rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
+    .section-head h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -.8px; margin: 7px 0 8px; }
+    .section-head p { color: var(--muted); max-width: 590px; margin: auto; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: start; }
+    .about-text h3 { color: var(--navy); font-size: 1.35rem; margin-bottom: 13px; }
+    .about-text p { color: var(--muted); margin-bottom: 13px; }
+    .info-card { background: var(--soft); border: 1px solid var(--line); border-radius: 13px; padding: 25px; }
+    .info-row { display: grid; grid-template-columns: 125px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid #e1e8f0; font-size: .94rem; }
+    .info-row:last-child { border: 0; }
+    .info-row strong { color: var(--navy); }
+    .info-row span { color: var(--muted); }
+    .skills-section { background: var(--soft); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill { background: white; border: 1px solid var(--line); border-radius: 11px; padding: 20px; box-shadow: 0 5px 18px rgba(20,36,58,.03); }
+    .skill h3 { color: var(--navy); font-size: 1rem; margin-bottom: 5px; }
+    .skill p { color: var(--muted); font-size: .9rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: white; transition: .22s ease; }
+    .project:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .project-top { min-height: 145px; display: grid; place-items: center; background: #edf3f9; color: var(--blue); font-size: 2.3rem; font-weight: 800; }
+    .project:nth-child(2) .project-top { background: #eef6f2; color: #16815e; }
+    .project:nth-child(3) .project-top { background: #fff3e9; color: #d96a1b; }
+    .project-body { padding: 21px; }
+    .project-body h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
+    .project-body p { color: var(--muted); font-size: .9rem; min-height: 72px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { font-size: .74rem; font-weight: 700; color: var(--blue); background: #edf3f9; padding: 5px 9px; border-radius: 5px; }
+    .contact-section { background: var(--navy); color: white; }
+    .contact-section .section-kicker { color: #ffad72; }
+    .contact-section .section-head h2 { color: white; }
+    .contact-section .section-head p { color: #c3cfdd; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; }
+    .contact-links a { border: 1px solid #52647a; border-radius: 8px; padding: 11px 18px; color: white; font-weight: 600; font-size: .92rem; }
+    .contact-links a:hover { border-color: var(--orange); color: #ffb17b; }
+    footer { background: #101d2e; color: #aebaca; text-align: center; padding: 20px; font-size: .85rem; }
+    footer span { color: #ff9a56; }
+    @media (max-width: 800px) {
+      .hero { padding: 75px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .actions { justify-content: center; }
+      .profile-wrap { grid-row: 1; }
+      .profile-circle { width: 185px; height: 185px; font-size: 3.4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .skills-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1100px); }
+      nav { min-height: 66px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-links.open { display: flex; }
+      h1 { letter-spacing: -1.6px; }
+      section { padding: 66px 0; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .project-body p { min-height: 0; }
+      .info-row { grid-template-columns: 105px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Mamun Hasan <span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Available for opportunities</div>
+          <h1>Hi, I'm <span>Mamun Hasan</span></h1>
+          <h2>Junior Flutter Developer</h2>
+          <p class="hero-copy">I am a motivated Junior Flutter Developer focused on building clean, responsive, and user-friendly mobile applications. I have hands-on experience with Flutter UI development, REST API integration, and GetX state management. I am passionate about writing maintainable code, learning modern development practices, and creating practical solutions through technology..</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View My Projects</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="profile-wrap"><div class="profile-circle" aria-label="Mamun Hasan initials">MH</div></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Get to know me</div><h2>About Me</h2><p>A little introduction about my background and what I do.</p></div>
+        <div class="about-grid">
+          <div class="about-text">
+            <h3>I'm passionate about mobile app development.</h3>
+            <p>I'm a Diploma in Computer Engineering student and an aspiring Flutter Developer with a strong interest in building modern mobile applications.
+
+I enjoy transforming ideas into clean, practical, and user-friendly digital experiences. My current focus is developing strong foundations in Flutter and Dart, integrating REST APIs, and building well-structured applications using GetX state management.
+
+I'm continuously learning, improving my technical skills, and working towards becoming a professional Flutter Developer..</p>
+          </div>
+          <div class="info-card">
+            <div class="info-row"><strong>Name</strong><span>Mamun Hasan</span></div>
+            <div class="info-row"><strong>Role</strong><span>Junior Flutter Developer</span></div>
+            <div class="info-row"><strong>Education</strong><span>Diploma in Computer Engineering</span></div>
+            <div class="info-row"><strong>Institute</strong><span>Moulvibazar Polytechnic Institute</span></div>
+            <div class="info-row"><strong>Focus</strong><span>Flutter App Development</span></div>
+            <div class="info-row"><strong>Location</strong><span>Bangladesh</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">What I work with</div><h2>My Skills</h2><p>Technologies and tools I use to develop modern, responsive, and user-friendly mobile applications.</p></div>
+        <div class="skills-grid">
+          <article class="skill"><h3>Flutter</h3><p>Building responsive mobile app interfaces.</p></article>
+          <article class="skill"><h3>Dart</h3><p>Object-oriented programming and app logic.</p></article>
+          <article class="skill"><h3>REST API</h3><p>Fetching and sending data using HTTP requests.</p></article>
+          <article class="skill"><h3>GetX</h3><p>State management and navigation.</p></article>
+          <article class="skill"><h3>Git & GitHub</h3><p>Version control and project collaboration.</p></article>
+        </div>
+      </div>
+    </section>
+
+    
+<section id="projects">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-kicker">Selected work</div>
+      <h2>My Projects</h2>
+      <p>A few projects from my Flutter development journey.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <article class="project">
+        <div class="project-top">API</div>
+        <div class="project-body">
+          <h3>Atyose App</h3>
+          <p>
+            A mobile service booking application designed to help users explore services, discover service providers, and book appointments through a clean and user-friendly interface.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">GetX</span>
+            <span class="tag">Mobile App</span>
+
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/Mamun-Dev-426/atyose_app"
+             target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project">
+        <div class="project-top">GR</div>
+        <div class="project-body">
+          <h3>Go Route</h3>
+          <p>
+            A local bus route finder app to explore
+            routes and estimate travel fares.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">UI</span>
+            <span class="tag">Mobile App</span>
+
+          </div>
+
+          <a class="project-link"
+             href="YOUR_GO_ROUTE_GITHUB_LINK"
+             target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project">
+        <div class="project-top">UI</div>
+        <div class="project-body">
+          <h3>App UI Designs</h3>
+          <p>
+            A collection of mobile app UI designs
+            with clean layouts and reusable widgets.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Flutter UI</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">Design</span>
+          </div>
+
+          <a class="project-link"
+             href="YOUR_UI_GITHUB_LINK"
+             target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Let's connect</div><h2>Contact Me</h2><p>Have a project, opportunity or question? Feel free to reach out.</p></div>
+        <div class="contact-links">
+          <!-- Replace the email and social links below with your own profile links. -->
+          <a href="https://nextjobz.com.bd/cv-profile">Next Job</a>
+          <a href="https://github.com/Mamun-Dev-426" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/mamun-hasan-53734a456/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.upwork.com/freelancers/~015f67036c00d33561" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://www.facebook.com/share/1E158AyakW/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Mamun Hasan. Built with HTML, CSS & JavaScript.</footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
