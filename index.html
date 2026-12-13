@@ -1,305 +1,1408 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mamun Hasan — Junior Flutter Developer portfolio." />
-  <title>Mamun Hasan | Flutter Developer</title>
-  <style>
-    :root {
-      --navy: #14243a;
-      --blue: #245b91;
-      --orange: #f47721;
-      --ink: #263548;
-      --muted: #687789;
-      --surface: #ffffff;
-      --soft: #f4f7fb;
-      --line: #e5ebf2;
-      --shadow: 0 14px 40px rgba(20, 36, 58, .08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--surface); line-height: 1.65; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
-    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .logo { color: var(--navy); font-size: 1.25rem; font-weight: 800; letter-spacing: -.5px; }
-    .logo span { color: var(--orange); }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; color: #526174; font-size: .94rem; font-weight: 600; }
-    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
-    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 9px; padding: 8px 11px; color: var(--navy); font-size: 1.15rem; cursor: pointer; }
-    .hero { background: linear-gradient(135deg, #f7f9fc 0%, #fff 72%); padding: 105px 0 96px; }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 65px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); background: #eaf2fa; border-radius: 30px; padding: 7px 13px; font-size: .82rem; font-weight: 700; margin-bottom: 22px; }
-    .eyebrow:before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #25a36f; }
-    h1 { color: var(--navy); font-size: clamp(2.7rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -2.5px; margin-bottom: 17px; }
-    h1 span { color: var(--orange); }
-    .hero h2 { color: var(--blue); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 650; margin-bottom: 17px; }
-    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.04rem; margin-bottom: 30px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 21px; border-radius: 8px; font-weight: 700; font-size: .94rem; transition: .2s ease; border: 1px solid transparent; cursor: pointer; }
-    .btn-primary { background: var(--navy); color: white; }
-    .btn-primary:hover { background: var(--blue); transform: translateY(-2px); }
-    .btn-outline { border-color: #cbd5e1; color: var(--navy); background: white; }
-    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-    .profile-wrap { display: flex; justify-content: center; }
-    .profile-circle { width: 245px; height: 245px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 4.4rem; font-weight: 800; letter-spacing: -5px; background: linear-gradient(145deg, var(--navy), #315f8d); border: 10px solid white; outline: 1px solid var(--line); box-shadow: var(--shadow); position: relative; }
-    .profile-circle:after { content: ''; position: absolute; width: 27px; height: 27px; border-radius: 50%; background: var(--orange); border: 5px solid white; right: 13px; bottom: 22px; }
-    section { padding: 86px 0; }
-    .section-head { text-align: center; margin-bottom: 43px; }
-    .section-kicker { color: var(--orange); font-size: .78rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
-    .section-head h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -.8px; margin: 7px 0 8px; }
-    .section-head p { color: var(--muted); max-width: 590px; margin: auto; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: start; }
-    .about-text h3 { color: var(--navy); font-size: 1.35rem; margin-bottom: 13px; }
-    .about-text p { color: var(--muted); margin-bottom: 13px; }
-    .info-card { background: var(--soft); border: 1px solid var(--line); border-radius: 13px; padding: 25px; }
-    .info-row { display: grid; grid-template-columns: 125px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid #e1e8f0; font-size: .94rem; }
-    .info-row:last-child { border: 0; }
-    .info-row strong { color: var(--navy); }
-    .info-row span { color: var(--muted); }
-    .skills-section { background: var(--soft); }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .skill { background: white; border: 1px solid var(--line); border-radius: 11px; padding: 20px; box-shadow: 0 5px 18px rgba(20,36,58,.03); }
-    .skill h3 { color: var(--navy); font-size: 1rem; margin-bottom: 5px; }
-    .skill p { color: var(--muted); font-size: .9rem; }
-    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .project { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: white; transition: .22s ease; }
-    .project:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .project-top { min-height: 145px; display: grid; place-items: center; background: #edf3f9; color: var(--blue); font-size: 2.3rem; font-weight: 800; }
-    .project:nth-child(2) .project-top { background: #eef6f2; color: #16815e; }
-    .project:nth-child(3) .project-top { background: #fff3e9; color: #d96a1b; }
-    .project-body { padding: 21px; }
-    .project-body h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
-    .project-body p { color: var(--muted); font-size: .9rem; min-height: 72px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
-    .tag { font-size: .74rem; font-weight: 700; color: var(--blue); background: #edf3f9; padding: 5px 9px; border-radius: 5px; }
-    .contact-section { background: var(--navy); color: white; }
-    .contact-section .section-kicker { color: #ffad72; }
-    .contact-section .section-head h2 { color: white; }
-    .contact-section .section-head p { color: #c3cfdd; }
-    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; }
-    .contact-links a { border: 1px solid #52647a; border-radius: 8px; padding: 11px 18px; color: white; font-weight: 600; font-size: .92rem; }
-    .contact-links a:hover { border-color: var(--orange); color: #ffb17b; }
-    footer { background: #101d2e; color: #aebaca; text-align: center; padding: 20px; font-size: .85rem; }
-    footer span { color: #ff9a56; }
-    @media (max-width: 800px) {
-      .hero { padding: 75px 0; }
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-      .hero-copy { margin-left: auto; margin-right: auto; }
-      .actions { justify-content: center; }
-      .profile-wrap { grid-row: 1; }
-      .profile-circle { width: 185px; height: 185px; font-size: 3.4rem; }
-      .about-grid { grid-template-columns: 1fr; gap: 25px; }
-      .skills-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .container { width: min(100% - 30px, 1100px); }
-      nav { min-height: 66px; }
-      .menu-btn { display: block; }
-      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; }
-      .nav-links.open { display: flex; }
-      h1 { letter-spacing: -1.6px; }
-      section { padding: 66px 0; }
-      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
-      .project-body p { min-height: 0; }
-      .info-row { grid-template-columns: 105px 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <nav class="container">
-      <a class="logo" href="#home">Mamun Hasan <span>.</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mamun Hasan - Junior Flutter Developer Portfolio">
+<title>Mamun Hasan | Flutter Developer</title>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Available for opportunities</div>
-          <h1>Hi, I'm <span>Mamun Hasan</span></h1>
-          <h2>Junior Flutter Developer</h2>
-          <p class="hero-copy">I am a motivated Junior Flutter Developer focused on building clean, responsive, and user-friendly mobile applications. I have hands-on experience with Flutter UI development, REST API integration, and GetX state management. I am passionate about writing maintainable code, learning modern development practices, and creating practical solutions through technology..</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#projects">View My Projects</a>
-            <a class="btn btn-outline" href="#contact">Contact Me</a>
-          </div>
-        </div>
-        <div class="profile-wrap"><div class="profile-circle" aria-label="Mamun Hasan initials">MH</div></div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="section-head"><div class="section-kicker">Get to know me</div><h2>About Me</h2><p>A little introduction about my background and what I do.</p></div>
-        <div class="about-grid">
-          <div class="about-text">
-            <h3>I'm passionate about mobile app development.</h3>
-            <p>I'm a Diploma in Computer Engineering student and an aspiring Flutter Developer with a strong interest in building modern mobile applications.
-
-I enjoy transforming ideas into clean, practical, and user-friendly digital experiences. My current focus is developing strong foundations in Flutter and Dart, integrating REST APIs, and building well-structured applications using GetX state management.
-
-I'm continuously learning, improving my technical skills, and working towards becoming a professional Flutter Developer..</p>
-          </div>
-          <div class="info-card">
-            <div class="info-row"><strong>Name</strong><span>Mamun Hasan</span></div>
-            <div class="info-row"><strong>Role</strong><span>Junior Flutter Developer</span></div>
-            <div class="info-row"><strong>Education</strong><span>Diploma in Computer Engineering</span></div>
-            <div class="info-row"><strong>Institute</strong><span>Moulvibazar Polytechnic Institute</span></div>
-            <div class="info-row"><strong>Focus</strong><span>Flutter App Development</span></div>
-            <div class="info-row"><strong>Location</strong><span>Bangladesh</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="skills-section" id="skills">
-      <div class="container">
-        <div class="section-head"><div class="section-kicker">What I work with</div><h2>My Skills</h2><p>Technologies and tools I use to develop modern, responsive, and user-friendly mobile applications.</p></div>
-        <div class="skills-grid">
-          <article class="skill"><h3>Flutter</h3><p>Building responsive mobile app interfaces.</p></article>
-          <article class="skill"><h3>Dart</h3><p>Object-oriented programming and app logic.</p></article>
-          <article class="skill"><h3>REST API</h3><p>Fetching and sending data using HTTP requests.</p></article>
-          <article class="skill"><h3>GetX</h3><p>State management and navigation.</p></article>
-          <article class="skill"><h3>Git & GitHub</h3><p>Version control and project collaboration.</p></article>
-        </div>
-      </div>
-    </section>
-
+<style>
     
-<section id="projects">
-  <div class="container">
+:root {
+  --navy: #14243a;
+  --blue: #245b91;
+  --orange: #f47721;
+  --ink: #263548;
+  --muted: #687789;
+  --surface: #ffffff;
+  --soft: #f5f7fb;
+  --line: #e5ebf2;
+  --shadow: 0 10px 28px rgba(20,36,58,.08);
+}
 
-    <div class="section-head">
-      <div class="section-kicker">Selected work</div>
-      <h2>My Projects</h2>
-      <p>A few projects from my Flutter development journey.</p>
-    </div>
+/* ===== EXTRA COMPACT SPACING ===== */
 
-    <div class="projects-grid">
+/* All Sections */
+section {
+  padding: 38px 0 !important;
+}
 
-      <!-- Project 1 -->
-      <article class="project">
-        <div class="project-top">API</div>
-        <div class="project-body">
-          <h3>Atyose App</h3>
-          <p>
-            A mobile service booking application designed to help users explore services, discover service providers, and book appointments through a clean and user-friendly interface.
-          </p>
+/* Hero Section */
+.hero {
+  padding: 48px 0 !important;
+}
 
-          <div class="tags">
-            <span class="tag">Flutter</span>
-            <span class="tag">Dart</span>
-            <span class="tag">GetX</span>
-            <span class="tag">Mobile App</span>
+.hero-grid {
+  gap: 30px !important;
+}
 
-          </div>
+/* Section Headings */
+.section-head {
+  margin-bottom: 22px !important;
+}
 
-          <a class="project-link"
-             href="https://github.com/Mamun-Dev-426/atyose_app"
-             target="_blank" rel="noopener">
-            View on GitHub →
-          </a>
-        </div>
-      </article>
+.section-head h2 {
+  margin: 4px 0 5px !important;
+}
 
-      <!-- Project 2 -->
-      <article class="project">
-        <div class="project-top">GR</div>
-        <div class="project-body">
-          <h3>Go Route</h3>
-          <p>
-            A local bus route finder app to explore
-            routes and estimate travel fares.
-          </p>
+/* About Section */
+.about-grid {
+  gap: 22px !important;
+}
 
-          <div class="tags">
-            <span class="tag">Flutter</span>
-            <span class="tag">Dart</span>
-            <span class="tag">UI</span>
-            <span class="tag">Mobile App</span>
+.about-text p {
+  margin-bottom: 7px !important;
+}
 
-          </div>
+/* Skills */
+.skills-grid {
+  gap: 12px !important;
+}
 
-          <a class="project-link"
-             href="YOUR_GO_ROUTE_GITHUB_LINK"
-             target="_blank" rel="noopener">
-            View on GitHub →
-          </a>
-        </div>
-      </article>
+.skill {
+  padding: 17px !important;
+}
 
-      <!-- Project 3 -->
-      <article class="project">
-        <div class="project-top">UI</div>
-        <div class="project-body">
-          <h3>App UI Designs</h3>
-          <p>
-            A collection of mobile app UI designs
-            with clean layouts and reusable widgets.
-          </p>
+.skill-icon {
+  margin-bottom: 9px !important;
+}
 
-          <div class="tags">
-            <span class="tag">Flutter UI</span>
-            <span class="tag">Responsive</span>
-            <span class="tag">Design</span>
-          </div>
+/* Projects */
+.projects-grid {
+  gap: 13px !important;
+}
 
-          <a class="project-link"
-             href="YOUR_UI_GITHUB_LINK"
-             target="_blank" rel="noopener">
-            View on GitHub →
-          </a>
-        </div>
-      </article>
+.project-top {
+  min-height: 105px !important;
+}
 
+.project-body {
+  padding: 16px !important;
+}
+
+.project-body p {
+  min-height: 75px;
+}
+
+.tags {
+  margin: 10px 0 13px !important;
+}
+
+/* Contact */
+.contact-links {
+  gap: 9px !important;
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  section {
+    padding: 30px 0 !important;
+  }
+
+  .hero {
+    padding: 38px 0 !important;
+  }
+
+  .section-head {
+    margin-bottom: 18px !important;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    gap: 10px !important;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: auto;
+}
+
+/* GENERAL SECTION SPACING */
+
+section {
+  padding: 62px 0;
+}
+
+/* NAVBAR */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #526174;
+  font-size: .94rem;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--orange);
+}
+
+.menu-btn {
+  display: none;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding: 75px 0;
+  background: linear-gradient(135deg,#f4f8fd,#ffffff 70%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #eaf2fa;
+  color: var(--blue);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: .83rem;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.eyebrow:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25a36f;
+}
+
+h1 {
+  font-size: clamp(2.5rem,6vw,4.2rem);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+h1 span {
+  color: var(--orange);
+}
+
+.hero h2 {
+  color: var(--blue);
+  font-size: 1.4rem;
+  margin-bottom: 13px;
+}
+
+.hero-copy {
+  color: var(--muted);
+  max-width: 620px;
+  font-size: 1rem;
+  margin-bottom: 23px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 11px 21px;
+  border-radius: 8px;
+  font-size: .94rem;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid #cbd5e1;
+  color: var(--navy);
+  background: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  transform: translateY(-2px);
+}
+
+/* PROFILE IMAGE */
+
+.profile-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-circle {
+  width: 245px;
+  height: 245px;
+  border-radius: 50%;
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.profile-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.profile-circle:after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #22a06b;
+  border: 5px solid white;
+  right: 15px;
+  bottom: 22px;
+}
+
+/* SECTION HEADING */
+
+.section-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-kicker {
+  color: var(--orange);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  color: var(--navy);
+  font-size: clamp(1.9rem,4vw,2.45rem);
+  margin: 5px 0 7px;
+  letter-spacing: -.8px;
+}
+
+.section-head p {
+  max-width: 600px;
+  margin: auto;
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.about-text h3 {
+  color: var(--navy);
+  font-size: 1.35rem;
+  margin-bottom: 11px;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: .96rem;
+}
+
+.info-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 21px;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e1e8f0;
+  font-size: .92rem;
+}
+
+.info-row:last-child {
+  border: none;
+}
+
+.info-row strong {
+  color: var(--navy);
+}
+
+.info-row span {
+  color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills-section {
+  background: #f7f9fc;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.skill {
+  padding: 20px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  transition: .25s;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.skill-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.skill h3 {
+  font-size: 1.05rem;
+  margin-bottom: 5px;
+  color: var(--navy);
+}
+
+.skill p {
+  font-size: .88rem;
+  color: #637286;
+}
+
+/* INDIVIDUAL SKILL COLORS */
+
+.skill-blue {
+  background: #eaf3ff;
+  border-color: #d8e8fc;
+}
+
+.skill-blue .skill-icon {
+  background: #d3e5ff;
+  color: #245b91;
+}
+
+.skill-green {
+  background: #eaf8f0;
+  border-color: #d4efdf;
+}
+
+.skill-green .skill-icon {
+  background: #d2f0df;
+  color: #16815e;
+}
+
+.skill-yellow {
+  background: #fff8df;
+  border-color: #f5e9bd;
+}
+
+.skill-yellow .skill-icon {
+  background: #ffedb4;
+  color: #aa7810;
+}
+
+.skill-violet {
+  background: #f2edff;
+  border-color: #e3d9ff;
+}
+
+.skill-violet .skill-icon {
+  background: #e3d8ff;
+  color: #7048bd;
+}
+
+.skill-pink {
+  background: #fff0f2;
+  border-color: #f8dce1;
+}
+
+.skill-pink .skill-icon {
+  background: #ffdde4;
+  color: #c34b70;
+}
+
+.skill-cyan {
+  background: #e8f8fa;
+  border-color: #cfeef1;
+}
+
+.skill-cyan .skill-icon {
+  background: #cceef1;
+  color: #167c89;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.project {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  transition: .25s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.project-top {
+  min-height: 125px;
+  display: grid;
+  place-items: center;
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--blue);
+  background: #edf3fa;
+}
+
+.project:nth-child(2) .project-top {
+  background: #eaf7ef;
+  color: #16815e;
+}
+
+.project:nth-child(3) .project-top {
+  background: #fff2e8;
+  color: #d96a1b;
+}
+
+.project-body {
+  padding: 19px;
+}
+
+.project-body h3 {
+  color: var(--navy);
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+}
+
+.project-body p {
+  color: var(--muted);
+  font-size: .9rem;
+  min-height: 85px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 13px 0 16px;
+}
+
+.tag {
+  background: #edf3f9;
+  color: var(--blue);
+  font-size: .73rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+
+.project-link {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.project-link:hover {
+  color: var(--orange);
+}
+
+/* CONTACT */
+
+.contact-section {
+  background: linear-gradient(135deg,#14243a,#203d5c);
+  color: white;
+}
+
+.contact-section .section-kicker {
+  color: #ffad72;
+}
+
+.contact-section .section-head h2 {
+  color: white;
+}
+
+.contact-section .section-head p {
+  color: #c3cfdd;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.contact-links a {
+  border: 1px solid #52647a;
+  border-radius: 8px;
+  padding: 10px 18px;
+  color: white;
+  font-size: .91rem;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.contact-links a:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+  background: #101d2e;
+  color: #aebaca;
+  text-align: center;
+  padding: 18px;
+  font-size: .85rem;
+}
+
+footer span {
+  color: #ff9a56;
+}
+
+/* TABLET */
+
+@media(max-width:800px) {
+  .hero {
+    padding: 60px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .profile-wrap {
+    grid-row: 1;
+  }
+
+  .profile-circle {
+    width: 205px;
+    height: 205px;
+  }
+
+  .hero-copy {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:560px) {
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  nav {
+    min-height: 64px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    padding: 18px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  section {
+    padding: 42px 0;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  h1 {
+    letter-spacing: -1.3px;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .skill {
+    padding: 18px;
+  }
+
+  .project-body p {
+    min-height: 0;
+  }
+
+  .info-row {
+    grid-template-columns: 105px 1fr;
+  }
+
+  .profile-circle {
+    width: 180px;
+    height: 180px;
+  }
+}
+/* ===== PREMIUM DARK PORTFOLIO THEME ===== */
+
+:root {
+  --navy: #e8efff;
+  --blue: #60a5fa;
+  --orange: #a78bfa;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --surface: #111b2e;
+  --soft: #101a2c;
+  --line: #263650;
+  --shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+/* Main Background */
+body {
+  background: #080d1b;
+  color: #e2e8f0;
+}
+
+/* Navbar */
+header {
+  background: rgba(8,13,27,.88);
+  border-bottom: 1px solid #25334c;
+}
+
+.logo {
+  color: #f1f5f9;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+.nav-links a {
+  color: #aab8ce;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #60a5fa;
+}
+
+.menu-btn {
+  background: #111b2e;
+  color: white;
+  border-color: #30415e;
+}
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(37,99,235,.17), transparent 40%),
+    radial-gradient(ellipse at 10% 80%, rgba(139,92,246,.12), transparent 40%),
+    #080d1b;
+}
+
+h1 {
+  color: #f1f5f9;
+}
+
+h1 span {
+  color: #60a5fa;
+}
+
+.hero h2 {
+  color: #a78bfa;
+}
+
+.hero-copy {
+  color: #a5b4c8;
+}
+
+.eyebrow {
+  background: #142744;
+  color: #93c5fd;
+}
+
+.eyebrow:before {
+  background: #34d399;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg,#2563eb,#7c3aed);
+  color: white;
+  box-shadow: 0 5px 20px rgba(37,99,235,.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg,#3b82f6,#8b5cf6);
+}
+
+.btn-outline {
+  background: #111b2e;
+  color: #e2e8f0;
+  border-color: #34445f;
+}
+
+.btn-outline:hover {
+  border-color: #60a5fa;
+  color: #60a5fa;
+}
+
+/* Profile Image */
+.profile-circle {
+  background: #111b2e;
+  border-color: #334563;
+  box-shadow: 0 0 35px rgba(59,130,246,.15);
+}
+
+.profile-circle:after {
+  border-color: #111b2e;
+}
+
+/* Section Headings */
+.section-head h2 {
+  color: #f1f5f9;
+}
+
+.section-head p {
+  color: #94a3b8;
+}
+
+.section-kicker {
+  color: #60a5fa;
+}
+
+/* About */
+.about-text h3 {
+  color: #e2e8f0;
+}
+
+.about-text p {
+  color: #a5b4c8;
+}
+
+.info-card {
+  background: #111b2e;
+  border-color: #263650;
+}
+
+.info-row {
+  border-color: #263650;
+}
+
+.info-row strong {
+  color: #e2e8f0;
+}
+
+.info-row span {
+  color: #a5b4c8;
+}
+
+/* Skills Section */
+.skills-section {
+  background: #0c1425;
+}
+
+.skill {
+  background: #111b2e;
+  border-color: #263650;
+}
+
+.skill h3 {
+  color: #e2e8f0;
+}
+
+.skill p {
+  color: #a5b4c8;
+}
+
+.skill:hover {
+  border-color: #4776b5;
+  box-shadow: 0 12px 30px rgba(37,99,235,.12);
+}
+
+/* Individual Skill Colors */
+.skill-blue {
+  background: linear-gradient(145deg,#122541,#111b2e);
+  border-color: #244b7b;
+}
+
+.skill-blue .skill-icon {
+  background: #1d3b63;
+  color: #93c5fd;
+}
+
+.skill-green {
+  background: linear-gradient(145deg,#102b2a,#111b2e);
+  border-color: #24574d;
+}
+
+.skill-green .skill-icon {
+  background: #17463e;
+  color: #6ee7b7;
+}
+
+.skill-yellow {
+  background: linear-gradient(145deg,#302717,#111b2e);
+  border-color: #66512c;
+}
+
+.skill-yellow .skill-icon {
+  background: #49391d;
+  color: #fcd34d;
+}
+
+.skill-violet {
+  background: linear-gradient(145deg,#241b3d,#111b2e);
+  border-color: #4c367a;
+}
+
+.skill-violet .skill-icon {
+  background: #39265e;
+  color: #c4b5fd;
+}
+
+.skill-pink {
+  background: linear-gradient(145deg,#321c30,#111b2e);
+  border-color: #70405d;
+}
+
+.skill-pink .skill-icon {
+  background: #512841;
+  color: #f9a8d4;
+}
+
+.skill-cyan {
+  background: linear-gradient(145deg,#102c37,#111b2e);
+  border-color: #28576a;
+}
+
+.skill-cyan .skill-icon {
+  background: #194353;
+  color: #67e8f9;
+}
+
+/* Projects */
+.project {
+  background: #111b2e;
+  border-color: #263650;
+}
+
+.project:hover {
+  border-color: #4776b5;
+  box-shadow: 0 15px 35px rgba(37,99,235,.12);
+}
+
+.project-top {
+  background: linear-gradient(135deg,#142c4d,#1b3151);
+  color: #93c5fd;
+}
+
+.project:nth-child(2) .project-top {
+  background: linear-gradient(135deg,#123b36,#16463e);
+  color: #6ee7b7;
+}
+
+.project:nth-child(3) .project-top {
+  background: linear-gradient(135deg,#302345,#42265d);
+  color: #c4b5fd;
+}
+
+.project-body h3 {
+  color: #f1f5f9;
+}
+
+.project-body p {
+  color: #a5b4c8;
+}
+
+.tag {
+  background: #1c2d47;
+  color: #93c5fd;
+}
+
+.project-link {
+  color: #60a5fa;
+}
+
+/* Contact */
+.contact-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(37,99,235,.2), transparent 60%),
+    #0d172a;
+}
+
+.contact-section .section-kicker {
+  color: #a78bfa;
+}
+
+.contact-links a {
+  background: #14233a;
+  border-color: #344967;
+  color: #e2e8f0;
+}
+
+.contact-links a:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Footer */
+footer {
+  background: #060a14;
+  color: #94a3b8;
+}
+
+footer span {
+  color: #60a5fa;
+}
+
+/* Mobile Navigation */
+@media(max-width:560px) {
+  .nav-links {
+    background: #0e1729;
+    border-color: #263650;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+  <a class="logo" href="#home">Mamun Hasan <span>.</span></a>
+
+  <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle navigation"
+    aria-expanded="false">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+  <div>
+    <div class="eyebrow">Available for opportunities</div>
+
+    <h1>Hi, I'm <span>Mamun Hasan</span></h1>
+    <h2>Junior Flutter Developer</h2>
+
+    <p class="hero-copy">
+      I am a motivated Junior Flutter Developer focused on
+      building clean, responsive, and user-friendly mobile
+      applications. I have hands-on experience with Flutter
+      UI development, REST API integration, and GetX state
+      management. I am passionate about writing maintainable
+      code, learning modern development practices, and
+      creating practical solutions through technology.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">View My Projects</a>
+      <a class="btn btn-outline" href="#contact">Contact Me</a>
     </div>
   </div>
+
+  <div class="profile-wrap">
+    <div class="profile-circle">
+      <img src="assets/images/mamun.jpg.jpeg" alt="Mamun Hasan">
+    </div>
+  </div>
+
+</div>
 </section>
 
+<!-- ABOUT -->
 
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="section-head"><div class="section-kicker">Let's connect</div><h2>Contact Me</h2><p>Have a project, opportunity or question? Feel free to reach out.</p></div>
-        <div class="contact-links">
-          <!-- Replace the email and social links below with your own profile links. -->
-          <a href="https://nextjobz.com.bd/cv-profile">Next Job</a>
-          <a href="https://github.com/Mamun-Dev-426" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/mamun-hasan-53734a456/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.upwork.com/freelancers/~015f67036c00d33561" target="_blank" rel="noopener">Upwork</a>
-          <a href="https://www.facebook.com/share/1E158AyakW/" target="_blank" rel="noopener">Facebook</a>
+<section id="about">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-kicker">Get to know me</div>
+    <h2>About Me</h2>
+    <p>A little introduction about my background and what I do.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <h3>I'm passionate about mobile app development.</h3>
+
+      <p>
+        I'm a Diploma in Computer Engineering student and
+        an aspiring Flutter Developer with a strong interest
+        in building modern mobile applications.
+      </p>
+
+      <p>
+        I enjoy transforming ideas into clean, practical,
+        and user-friendly digital experiences. My current
+        focus is developing strong foundations in Flutter
+        and Dart, integrating REST APIs, and building
+        well-structured applications using GetX state
+        management.
+      </p>
+
+      <p>
+        I'm continuously learning, improving my technical
+        skills, and working towards becoming a professional
+        Flutter Developer.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-row"><strong>Name</strong><span>Mamun Hasan</span></div>
+      <div class="info-row"><strong>Role</strong><span>Junior Flutter Developer</span></div>
+      <div class="info-row"><strong>Education</strong><span>Diploma in Computer Engineering</span></div>
+      <div class="info-row"><strong>Institute</strong><span>Moulvibazar Polytechnic Institute</span></div>
+      <div class="info-row"><strong>Focus</strong><span>Flutter App Development</span></div>
+      <div class="info-row"><strong>Location</strong><span>Bangladesh</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills-section" id="skills">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-kicker">What I work with</div>
+    <h2>My Skills</h2>
+    <p>
+      Technologies and tools I use to develop modern,
+      responsive, and user-friendly mobile applications.
+    </p>
+  </div>
+
+  <div class="skills-grid">
+
+    <article class="skill skill-blue">
+      <div class="skill-icon">F</div>
+      <h3>Flutter</h3>
+      <p>Building responsive and beautiful mobile application interfaces.</p>
+    </article>
+
+    <article class="skill skill-green">
+      <div class="skill-icon">D</div>
+      <h3>Dart</h3>
+      <p>Object-oriented programming and application logic.</p>
+    </article>
+
+    <article class="skill skill-yellow">
+      <div class="skill-icon">API</div>
+      <h3>REST API</h3>
+      <p>Fetching and sending data using HTTP requests.</p>
+    </article>
+
+    <article class="skill skill-violet">
+      <div class="skill-icon">G</div>
+      <h3>GetX</h3>
+      <p>State management, dependency injection and navigation.</p>
+    </article>
+
+    <article class="skill skill-pink">
+      <div class="skill-icon">GH</div>
+      <h3>Git & GitHub</h3>
+      <p>Version control, repository management and collaboration.</p>
+    </article>
+
+    <article class="skill skill-cyan">
+      <div class="skill-icon">UI</div>
+      <h3>UI Development</h3>
+      <p>Creating clean layouts and reusable Flutter widgets.</p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-kicker">Selected work</div>
+    <h2>My Projects</h2>
+    <p>A few projects from my Flutter development journey.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <article class="project">
+      <div class="project-top">API</div>
+      <div class="project-body">
+        <h3>Atyose App</h3>
+        <p>
+          A mobile service booking application designed
+          to help users explore services, discover service
+          providers, and book appointments through a clean
+          and user-friendly interface.
+        </p>
+        <div class="tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">GetX</span>
+          <span class="tag">Mobile App</span>
         </div>
+        <a class="project-link"
+          href="https://github.com/Mamun-Dev-426/atyose_app"
+          target="_blank" rel="noopener">View on GitHub →</a>
       </div>
-    </section>
-  </main>
+    </article>
 
-  <footer>© <span id="year"></span> Mamun Hasan. Built with HTML, CSS & JavaScript.</footer>
+    <article class="project">
+      <div class="project-top">GR</div>
+      <div class="project-body">
+        <h3>Go Route</h3>
+        <p>
+          A local bus route finder app to explore routes
+          and estimate travel fares.
+        </p>
+        <div class="tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">UI</span>
+          <span class="tag">Mobile App</span>
+        </div>
+        <a class="project-link"
+          href="YOUR_GO_ROUTE_GITHUB_LINK"
+          target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </article>
 
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+    <article class="project">
+      <div class="project-top">UI</div>
+      <div class="project-body">
+        <h3>App UI Designs</h3>
+        <p>
+          A collection of mobile app UI designs with
+          clean layouts and reusable widgets.
+        </p>
+        <div class="tags">
+          <span class="tag">Flutter UI</span>
+          <span class="tag">Responsive</span>
+          <span class="tag">Design</span>
+        </div>
+        <a class="project-link"
+          href="YOUR_UI_GITHUB_LINK"
+          target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-kicker">Let's connect</div>
+    <h2>Contact Me</h2>
+    <p>
+      Have a project, opportunity or question?
+      Feel free to reach out.
+    </p>
+  </div>
+
+  <div class="contact-links">
+    <a href="https://nextjobz.com.bd/cv-profile" target="_blank" rel="noopener">Next Job</a>
+    <a href="https://github.com/Mamun-Dev-426" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/mamun-hasan-53734a456/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.upwork.com/freelancers/~015f67036c00d33561" target="_blank" rel="noopener">Upwork</a>
+    <a href="https://www.facebook.com/share/1E158AyakW/" target="_blank" rel="noopener">Facebook</a>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Mamun Hasan.
+  Built with HTML, CSS & JavaScript.
+</footer>
+
+
+<script>
+
+    // Always start website from the top
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.addEventListener("pageshow", function () {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
 </body>
 </html>
